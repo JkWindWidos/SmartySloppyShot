@@ -1,7 +1,7 @@
 <div align="center">
   <img width="1280" height="640" alt="SSS_GitHub" src="https://github.com/user-attachments/assets/ceffebfd-7b2f-42db-87b5-c58c81215c70" />
   <h1>SmartySloppyShot</h1>
-  <p><b>Скриншот, комментарий и отправка в чат из одного окна.</b></p>
+  <p><b>Навайбкоденный скриншотер с полем комментария и отправкой в чат из одного окна.</b></p>
   <p>
     <a href="https://github.com/JkWindWidos/SmartySloppyShot/stargazers"><img src="https://img.shields.io/github/stars/JkWindWidos/SmartySloppyShot?style=flat-square&amp;color=eab308&amp;label=stars" alt="Stars" /></a>
     <a href="https://github.com/JkWindWidos/SmartySloppyShot/network/members"><img src="https://img.shields.io/github/forks/JkWindWidos/SmartySloppyShot?style=flat-square&amp;color=84cc16" alt="Forks" /></a>
@@ -31,7 +31,7 @@
 | **✏️ Разметка** | Карандаш, фигуры, текст, пикселизация и обрезка. |
 | **⚡ Быстрое копирование** | Выделите область и сразу получите снимок в буфере обмена. Редактор открывается по нажатию на превью. |
 | **🔤 Работа с текстом** | Распознавание текста на снимке, перевод и шаблоны комментариев. |
-| **⚙️ Настройка** | Закрепите нужные инструменты и приложения. Интерфейс доступен на русском, английском, испанском и упрощённом китайском. |
+| **⚙️ Настройка** | Можно закрепить нужные инструменты, приложения и настроить саму утилиту. Интерфейс доступен на русском, английском, испанском и упрощённом китайском. |
 
 ## 💾Установка
 
