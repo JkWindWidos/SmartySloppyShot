@@ -1,54 +1,72 @@
-# SmartySloppyShot
+<div align="center">
+  <img width="1280" height="640" alt="SSS_GitHub" src="https://github.com/user-attachments/assets/ceffebfd-7b2f-42db-87b5-c58c81215c70" />
+  <h1>SmartySloppyShot</h1>
+  <p><b>Скриншот, комментарий и отправка в чат из одного окна.</b></p>
+  <p>
+    <a href="https://github.com/JkWindWidos/SmartySloppyShot/stargazers"><img src="https://img.shields.io/github/stars/JkWindWidos/SmartySloppyShot?style=flat-square&amp;color=eab308&amp;label=stars" alt="Stars" /></a>
+    <a href="https://github.com/JkWindWidos/SmartySloppyShot/network/members"><img src="https://img.shields.io/github/forks/JkWindWidos/SmartySloppyShot?style=flat-square&amp;color=84cc16" alt="Forks" /></a>
+    <a href="https://github.com/JkWindWidos/SmartySloppyShot/issues"><img src="https://img.shields.io/github/issues/JkWindWidos/SmartySloppyShot?style=flat-square&amp;color=0284c7" alt="Issues" /></a>
+    <a href="https://github.com/JkWindWidos/SmartySloppyShot/pulls"><img src="https://img.shields.io/github/issues-pr/JkWindWidos/SmartySloppyShot?style=flat-square&amp;color=f97316" alt="Pull requests" /></a>
+  </p>
+  <p>
+    <a href="https://github.com/JkWindWidos/SmartySloppyShot/releases/latest"><img src="https://img.shields.io/badge/Windows-x64-0078D4?style=for-the-badge" alt="Windows x64" /></a>
+    <a href="https://github.com/JkWindWidos/SmartySloppyShot/releases/download/v0.1.1/SmartySloppyShot-0.1.1-x86_64-unknown-linux-gnu.tar.gz"><img src="https://img.shields.io/badge/Linux-TEST-EAB308?style=for-the-badge&amp;logo=linux&amp;logoColor=black" alt="Linux test" /></a>
+    <img src="https://img.shields.io/badge/macOS-COMING_SOON-555555?style=for-the-badge&amp;logo=apple" alt="macOS — ещё не опубликовано" />
+  </p>
+  <p>
+    <a href="https://github.com/JkWindWidos/SmartySloppyShot/releases/latest"><img src="https://img.shields.io/github/v/release/JkWindWidos/SmartySloppyShot?style=flat-square&amp;color=f97316&amp;label=version" alt="Version" /></a>
+    <a href="https://github.com/JkWindWidos/SmartySloppyShot/releases"><img src="https://img.shields.io/github/downloads/JkWindWidos/SmartySloppyShot/total?style=flat-square&amp;color=22c55e" alt="Downloads" /></a>
+    </div>
+    
+> [!TIP]
+**Выделите область экрана, скройте лишнее пикселями и добавьте вопрос или пояснение. SmartySloppyShot (SSS) прикрепит снимок и текст к сообщению в выбранном приложении. Так можно быстро показать ошибку, обсудить интерфейс или задать вопрос по снимку.**
 
-<img width="1280" height="640" alt="SSS_GitHub" src="https://github.com/user-attachments/assets/572317f4-2db2-4479-9cd6-3571dcf42074" />
+## 📃Возможности
 
+| | |
+| --- | --- |
+| **💬 Отправка** | Codex, Claude, Gemini, Google AI, Telegram и Discord. Доступные режимы зависят от сервиса. В Telegram можно выбрать автоотправку или просмотр перед отправкой. Для Discord нужен вебхук. |
+| **📷 Захват** | Прямоугольник, произвольная область, текущий экран или все мониторы. |
+| **✏️ Разметка** | Карандаш, фигуры, текст, пикселизация и обрезка. |
+| **⚡ Быстрое копирование** | Выделите область и сразу получите снимок в буфере обмена. Редактор открывается по нажатию на превью. |
+| **🔤 Работа с текстом** | Распознавание текста на снимке, перевод и шаблоны комментариев. |
+| **⚙️ Настройка** | Закрепите нужные инструменты и приложения. Интерфейс доступен на русском, английском, испанском и упрощённом китайском. |
 
-## 📷Скриншот, комментарий и отправка в чат из одного окна. 
+## 💾Установка
 
+**[Скачать для Windows x64](https://github.com/JkWindWidos/SmartySloppyShot/releases/latest)** · [Все релизы](https://github.com/JkWindWidos/SmartySloppyShot/releases)
 
-Выделите область экрана, скройте лишнее пикселями и добавьте вопрос или пояснение. SmartySloppyShot (SSS) прикрепит снимок и текст к сообщению в выбранном приложении. Так можно быстро показать ошибку, обсудить интерфейс или задать вопрос по снимку.
+1. Выберите установщик Windows x64 в разделе Assets, запустите его и откройте SmartySloppyShot.
+2. Нажмите **Print Screen** и выделите область.
+3. Добавьте комментарий и выберите приложение.
 
+| Клавиши | Действие |
+| --- | --- |
+| `Print Screen` | Захват экрана (по умолчанию) |
+| `Ctrl+C` | Копирование снимка |
+| `Ctrl+S` | Сохранение PNG |
 
-## ℹ️Скачать и запустить
+> [!WARNING]
+> Установщик включает деинсталлятор. Исполняемый файл пока не имеет цифровой подписи, поэтому Windows и антивирусные программы могут показывать предупреждения.
 
-[Все сборки и исходники](https://github.com/JkWindWidos/SmartySloppyShot/releases/tag/v0.1.1)
-
-
-**[Скачать установщик для Windows x64](https://github.com/JkWindWidos/SmartySloppyShot/raw/refs/heads/main/SmartySloppyShot-0.1.0-Setup-x64.exe)** · версия 0.1.0 · 8,1 МБ
-
-
-1. Запустите установщик, затем откройте SmartySloppyShot.
-2. Нажмите **Print Screen** и выделите область. Клавишу захвата, папку сохранения, автозапуск и многое другое можно изменить в настройках.
-3. Добавьте комментарий и выберите приложение. **Ctrl+C** копирует снимок, **Ctrl+S** сохраняет PNG.
-
-
-Установщик включает деинсталлятор. **EXE'шник пока без цифровой подписи, поэтому Windows и другие системы включая антивирусу могут ругаться**
-
-
-## 📃Возможности SSS
-
-
-- **Захват.** Прямоугольник, произвольная область, текущий экран или все мониторы.
-- **Разметка.** Карандаш, фигуры, текст, пикселизация и обрезка.
-- **Быстрое копирование.** Выделите область и сразу получите снимок в буфере обмена. Редактор открывается по нажатию на превью.
-- **Отправка.** Codex, Claude, Gemini, Google AI, Telegram и Discord. Доступные режимы зависят от сервиса. В Telegram можно выбрать автоотправку или просмотр перед отправкой. Для Discord нужен вебхук.
-- **Работа с текстом.** Распознавание текста на снимке, перевод и шаблоны комментариев.
-- **Настройка.** Закрепите нужные инструменты и приложения. Интерфейс доступен на русском, английском, испанском и упрощённом китайском.
-
-
-## ❓Статус платформ
-
+## 🖥️Платформы
 
 | Платформа | Статус |
 | --- | --- |
 | Windows x64 | Установщик и Portable доступны в [Releases](https://github.com/JkWindWidos/SmartySloppyShot/releases/tag/v0.1.1). |
 | Linux x64 | [Скачать тестовую сборку 0.1.1](https://github.com/JkWindWidos/SmartySloppyShot/releases/download/v0.1.1/SmartySloppyShot-0.1.1-x86_64-unknown-linux-gnu.tar.gz). |
-| macOS, Apple Silicon и Intel | Порт подготовлен. Пакеты .app ещё не опубликованы. |
-
+| macOS (Apple Silicon и Intel) | Порт подготовлен. Пакеты `.app` ещё не опубликованы. |
 
 На Linux и macOS предусмотрены захват, кадрирование, комментарий и отправка в веб-версии Codex, Claude, Gemini и Google AI. Для отправки нужно войти в выбранный сервис в отдельном профиле Chromium.
 
-
 ## 😕Обратная связь
 
-Если что-то не работает, укажите ОС, версию SSS и шаги, на которых возникла ошибка. [Открыть Issues](https://github.com/JkWindWidos/SmartySloppyShot/issues)
+Если что-то не работает, укажите ОС, версию SSS и шаги, на которых возникла ошибка.
+
+**[Открыть Issues](https://github.com/JkWindWidos/SmartySloppyShot/issues)**
+
+---
+
+<div align="center">
+  <sub>SmartySloppyShot · SSS</sub>
+</div>
