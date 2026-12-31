@@ -1,0 +1,3 @@
+*.rs linguist-language=Rust
+*.rs linguist-detectable=true
+*.yml linguist-detectable=false
