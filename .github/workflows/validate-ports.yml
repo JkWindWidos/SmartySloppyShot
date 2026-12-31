@@ -1,0 +1,127 @@
+name: Validate Linux and macOS packages
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [.github/workflows/validate-ports.yml]
+permissions:
+  contents: read
+env:
+  RELEASE_TAG: v0.1.1
+  SOURCE_ZIP: SmartySloppyShot-0.1.2-Desktop-Source.zip
+  SOURCE_SHA256: a959bc9eacc9ba5ce3b990c41b7d777d1538d23a6b4def2a37f5002295e78a42
+jobs:
+  linux:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Fetch and verify source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --pattern "$SOURCE_ZIP"
+          echo "$SOURCE_SHA256  $SOURCE_ZIP" | sha256sum -c -
+          unzip -q "$SOURCE_ZIP"
+      - name: Install Linux test dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y pkg-config libgl1-mesa-dev libxkbcommon-dev libwayland-dev libx11-dev libxcursor-dev libxi-dev libxrandr-dev imagemagick xvfb xauth x11-xserver-utils
+          rustup toolchain install stable --profile minimal
+          rustup default stable
+          cd Source/desktop/browser
+          npm ci --ignore-scripts --no-audit
+          npx playwright install-deps chromium
+      - name: Build, capture an X11 screenshot and test browser delivery
+        working-directory: Source/desktop
+        env:
+          SSS_VERIFY_BROWSER: '1'
+          SSS_VERIFY_LINUX_CAPTURE: '1'
+        run: bash package.sh x86_64-unknown-linux-gnu
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ports-linux-x64
+          path: |
+            Source/desktop/dist/*.tar.gz
+            Source/desktop/dist/*.sha256
+          if-no-files-found: error
+  macos:
+    needs: linux
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: macos-15
+            target: aarch64-apple-darwin
+            arch: arm64
+          - runner: macos-15-intel
+            target: x86_64-apple-darwin
+            arch: x86_64
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Fetch and verify source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --pattern "$SOURCE_ZIP"
+          echo "$SOURCE_SHA256  $SOURCE_ZIP" | shasum -a 256 -c -
+          unzip -q "$SOURCE_ZIP"
+      - name: Build the app and test browser delivery
+        working-directory: Source/desktop
+        env:
+          SSS_VERIFY_BROWSER: '1'
+          TARGET: ${{ matrix.target }}
+        run: |
+          rustup toolchain install stable --profile minimal
+          rustup default stable
+          rustup target add "$TARGET"
+          bash package.sh "$TARGET"
+      - name: Verify the archived app and its architecture
+        working-directory: Source/desktop/dist
+        env:
+          TARGET: ${{ matrix.target }}
+          ARCH: ${{ matrix.arch }}
+        run: |
+          base="SmartySloppyShot-0.1.2-$TARGET"
+          shasum -a 256 -c "$base.sha256"
+          stage="$(mktemp -d)"
+          ditto -x -k "$base.zip" "$stage"
+          app="$(find "$stage" -type d -name SmartySloppyShot.app -prune)"
+          test -d "$app"
+          plutil -lint "$app/Contents/Info.plist"
+          codesign --verify --strict "$app"
+          test -x "$app/Contents/MacOS/sss-desktop"
+          lipo -verify_arch "$ARCH" "$app/Contents/MacOS/sss-desktop"
+          test -x "$app/Contents/Resources/browser/runtime/node"
+          "$app/Contents/Resources/browser/runtime/node" --version
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ports-macos-${{ matrix.arch }}
+          path: |
+            Source/desktop/dist/*.zip
+            Source/desktop/dist/*.sha256
+          if-no-files-found: error
+  publish:
+    needs: [linux, macos]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: ports-*
+          path: dist
+          merge-multiple: true
+      - name: Publish verified packages in the test release
+        working-directory: dist
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sha256sum -c ./*.sha256
+          gh release upload "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" ./*.tar.gz ./*.zip ./*.sha256
