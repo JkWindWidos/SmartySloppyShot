@@ -7,6 +7,7 @@
     <a href="https://github.com/JkWindWidos/SmartySloppyShot/network/members"><img src="https://img.shields.io/github/forks/JkWindWidos/SmartySloppyShot?style=flat-square&amp;color=84cc16" alt="Forks" /></a>
     <a href="https://github.com/JkWindWidos/SmartySloppyShot/issues"><img src="https://img.shields.io/github/issues/JkWindWidos/SmartySloppyShot?style=flat-square&amp;color=0284c7" alt="Issues" /></a>
     <a href="https://github.com/JkWindWidos/SmartySloppyShot/pulls"><img src="https://img.shields.io/github/issues-pr/JkWindWidos/SmartySloppyShot?style=flat-square&amp;color=f97316" alt="Pull requests" /></a>
+ <a href="https://github.com/JkWindWidos/SmartySloppyShot/blob/main/LICENSE"><img src="https://img.shields.io/github/license/JkWindWidos/SmartySloppyShot?style=flat-square&amp;color=97ca00&amp;label=license" alt="License" /></a>
   </p>
   <p>
     <a href="https://github.com/JkWindWidos/SmartySloppyShot/releases/latest"><img src="https://img.shields.io/badge/Windows-x64-0078D4?style=for-the-badge" alt="Windows x64" /></a>
