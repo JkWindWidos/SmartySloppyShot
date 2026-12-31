@@ -1,0 +1,97 @@
+name: Build and attach macOS apps
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [.github/workflows/build-macos.yml]
+
+permissions:
+  contents: read
+concurrency:
+  group: macos-release-v0.1.1
+  cancel-in-progress: false
+
+env:
+  RELEASE_TAG: v0.1.1
+  SOURCE_ARCHIVE: SmartySloppyShot-0.1.1-Multiplatform-Source.zip
+
+jobs:
+  build:
+    name: macOS ${{ matrix.label }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - label: Apple Silicon
+            runner: macos-15
+            target: aarch64-apple-darwin
+            arch: arm64
+          - label: Intel
+            runner: macos-15-intel
+            target: x86_64-apple-darwin
+            arch: x86_64
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+    steps:
+      - name: Fetch and verify the release source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --pattern "$SOURCE_ARCHIVE"
+          echo "3da0397c3e7b4f82e0df0ca06763cc6bfc0ddb9cf3c4f95896ea143671dcd1fb  $SOURCE_ARCHIVE" | shasum -a 256 -c -
+          unzip -q "$SOURCE_ARCHIVE"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Set up Rust
+        run: |
+          rustup toolchain install stable --profile minimal
+          rustup default stable
+          rustup target add '${{ matrix.target }}'
+      - name: Compile app and run browser delivery tests
+        working-directory: SmartySloppyShot/Source/desktop
+        env:
+          SSS_VERIFY_BROWSER: '1'
+        run: bash package.sh '${{ matrix.target }}'
+      - name: Verify the packaged app
+        working-directory: SmartySloppyShot/Source/desktop/dist
+        run: |
+          name='SmartySloppyShot-0.1.1-${{ matrix.target }}'
+          shasum -a 256 -c "$name.sha256"
+          stage="$(mktemp -d)"
+          ditto -x -k "$name.zip" "$stage"
+          app="$stage/$name/SmartySloppyShot.app"
+          plutil -lint "$app/Contents/Info.plist"
+          codesign --verify --strict "$app"
+          lipo -verify_arch '${{ matrix.arch }}' "$app/Contents/MacOS/sss-desktop"
+          lipo -verify_arch '${{ matrix.arch }}' "$app/Contents/Resources/browser/runtime/node"
+          test -x "$app/Contents/MacOS/sss-desktop"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: macos-${{ matrix.target }}
+          path: |
+            SmartySloppyShot/Source/desktop/dist/*.zip
+            SmartySloppyShot/Source/desktop/dist/*.sha256
+          if-no-files-found: error
+
+  publish:
+    name: Attach both verified apps to v0.1.1
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: macos-*
+          path: dist
+          merge-multiple: true
+      - name: Verify checksums and publish
+        working-directory: dist
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for target in aarch64-apple-darwin x86_64-apple-darwin; do
+            shasum -a 256 -c "SmartySloppyShot-0.1.1-$target.sha256"
+          done
+          gh release upload "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" SmartySloppyShot-0.1.1-*-apple-darwin.zip SmartySloppyShot-0.1.1-*-apple-darwin.sha256
