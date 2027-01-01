@@ -54,7 +54,7 @@
 
 | Платформа | Статус |
 | --- | --- |
-| Windows x64 | Установщик и Portable доступны в [Releases](https://github.com/JkWindWidos/SmartySloppyShot/releases/tag/v0.1.1). |
+| Windows x64 | Установщик и Portable доступны в [Releases](https://github.com/JkWindWidos/SmartySloppyShot/releases/latest). |
 | Linux x64 | [Скачать тестовую сборку 0.1.1](https://github.com/JkWindWidos/SmartySloppyShot/releases/download/v0.1.1/SmartySloppyShot-0.1.1-x86_64-unknown-linux-gnu.tar.gz). |
 | macOS (Apple Silicon и Intel) | Порт подготовлен. Пакеты `.app` ещё не опубликованы. |
 
