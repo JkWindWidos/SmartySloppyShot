@@ -1,5 +1,5 @@
 <div align="center">
-<img width="1408" height="704" alt="SSSGitTemplateEN" src="https://github.com/user-attachments/assets/f628d617-e17e-490b-a3dc-a6c7ca7d347b" />
+<img width="1408" height="704" alt="SSSGitTemplateES" src="https://github.com/user-attachments/assets/5978b741-1c20-4170-bfa2-ca9cc2146d1c" />
   <h1>SmartySloppyShot</h1>
   <p><b>Una herramienta de capturas de pantalla creada con vibe coding, con un campo de comentarios y envío al chat desde una sola ventana.</b></p>
   <p><a href="README.md">English</a> · <a href="README.ru.md">Русский</a> · <a href="README.zh.md">简体中文</a> · <a href="README.es.md">Español</a></p>
